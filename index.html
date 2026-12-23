@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ocena — średnia, propozycja i frekwencja</title>
+  <meta name="description" content="Dziennik ocen szkolnych: średnia ważona, propozycja oceny końcowej i frekwencja. Liczy w przeglądarce, dane zostają na urządzeniu.">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101614">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f5c4c'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='16' font-family='sans-serif' fill='white'%3E5%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#przedmioty">Przejdź do przedmiotów</a>
+  <header class="wrap">
+    <p class="eyebrow">Dziennik szkolny</p>
+    <h1>Ocena</h1>
+    <p class="lede">Średnia ważona, propozycja oceny końcowej i zapas nieobecności. Wszystko liczy się w tej przeglądarce i zostaje tylko tutaj.</p>
+  </header>
+
+  <main class="wrap">
+    <section class="summary" aria-labelledby="podsumowanie">
+      <h2 id="podsumowanie">Podsumowanie</h2>
+      <div class="stats">
+        <article>
+          <h3>Średnia bieżąca</h3>
+          <p class="stat" id="stat-avg">—</p>
+          <p class="fine" id="stat-avg-note">Średnia ze średnich przedmiotów.</p>
+        </article>
+        <article>
+          <h3>Z propozycji</h3>
+          <p class="stat" id="stat-prop">—</p>
+          <p class="fine" id="stat-prop-note">Średnia z proponowanych ocen końcowych.</p>
+        </article>
+        <article>
+          <h3>Frekwencja</h3>
+          <p class="stat" id="stat-att">—</p>
+          <p class="fine" id="stat-att-note">Obecności wobec przeprowadzonych godzin.</p>
+        </article>
+      </div>
+      <p class="closest" id="closest"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="ustawienia">
+      <h2 id="ustawienia">Ustawienia progu</h2>
+      <div class="settings">
+        <div class="field">
+          <label for="threshold">Próg propozycji</label>
+          <select id="threshold">
+            <option value="0.75">Od ,75 — np. 4,75 to propozycja 5</option>
+            <option value="0.5">Od ,50 — np. 4,50 to propozycja 5</option>
+            <option value="0.51">Od ,51 — np. 4,51 to propozycja 5</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="attendance-min">Minimalna frekwencja (%)</label>
+          <input id="attendance-min" type="number" inputmode="numeric" min="0" max="100" step="1" value="50">
+        </div>
+      </div>
+      <div class="row-actions">
+        <button type="button" id="example" class="ghost">Wstaw przykład</button>
+        <button type="button" id="export" class="ghost">Pobierz JSON</button>
+        <label class="ghost file-btn">
+          Wczytaj JSON
+          <input id="import" type="file" accept="application/json,.json">
+        </label>
+        <button type="button" id="clear" class="ghost danger">Wyczyść dziennik</button>
+      </div>
+      <p id="status" class="status" role="status"></p>
+    </section>
+
+    <section id="przedmioty" aria-labelledby="przedmioty-naglowek">
+      <h2 id="przedmioty-naglowek">Przedmioty</h2>
+      <div id="list"></div>
+      <form id="add-form" class="panel add-form">
+        <div class="field grow">
+          <label for="new-name">Nowy przedmiot</label>
+          <input id="new-name" name="name" type="text" maxlength="80" autocomplete="off" placeholder="np. Matematyka" required>
+        </div>
+        <button type="submit" class="primary">Dodaj przedmiot</button>
+      </form>
+    </section>
+
+    <details class="howto">
+      <summary>Jak to jest liczone</summary>
+      <p>Średnia przedmiotu to suma iloczynów ocena × waga, podzielona przez sumę wag. Średnia bieżąca to średnia arytmetyczna tych średnich. Propozycja zależy od progu: przy progu ,75 ocena 5 zaczyna się od średniej 4,75, a 6 od 5,75. Frekwencja to obecności podzielone przez przeprowadzone godziny. Zapas nieobecności to największa liczba godzin, po której frekwencja nadal spełnia próg.</p>
+      <p>To szacunek do planowania, nie ocena ze świadectwa. Ocenę końcową wystawia nauczyciel, a zasady klasyfikacji są w statucie szkoły.</p>
+    </details>
+  </main>
+
+  <footer class="wrap">
+    <p>Działa bez internetu. Brak konta i brak wysyłania danych.</p>
+  </footer>
+  <noscript><p class="wrap">Włącz JavaScript, żeby liczyć średnią i zapisywać dziennik.</p></noscript>
+  <script src="script.js"></script>
+</body>
+</html>
